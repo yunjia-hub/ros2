@@ -29,6 +29,7 @@ sudo apt install ros-humble-desktop python3-rosdep git -y
 ```bash
 wget http://fishros.com/install -O fishros && bash fishros
 ```
+脚本运行后，会出现一个功能选择界面。输入数字 3，然后按回车，选择 [3]:一键安装:rosdepc
 
 ## 2. rosdep 初始化
 
