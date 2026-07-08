@@ -14,6 +14,7 @@ def generate_launch_description() -> LaunchDescription:
 
     model = os.path.join(package_share, "urdf", "xbot.urdf.xacro")
     world = os.path.join(package_share, "worlds", "museum.sdf")
+    gui_config = os.path.join(package_share, "gui", "museum.gui.config")
     model_resource_path = os.path.join(package_share, "models")
     controller_manager_config = os.path.join(package_share, "config", "controller_manager.yaml")
     diff_drive_controller_config = os.path.join(package_share, "config", "diff_drive_controller.yaml")
@@ -75,7 +76,7 @@ def generate_launch_description() -> LaunchDescription:
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(gz_launch),
                 launch_arguments={
-                    "gz_args": f"-r {world}",
+                    "gz_args": f"-r --render-engine ogre2 --gui-config {gui_config} {world}",
                     "on_exit_shutdown": "true",
                 }.items(),
             ),
