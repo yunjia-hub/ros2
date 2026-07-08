@@ -43,7 +43,6 @@ rosdep update
 如无科学上网工具
 
 ```bash
-# 需要科学上网
 sudo rosdepc init
 rosdepc update
 ```
