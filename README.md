@@ -20,7 +20,7 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-a
 
 # 安装 ROS2 Humble 桌面版
 sudo apt update
-sudo apt install ros-humble-desktop python3-rosdep
+sudo apt install ros-humble-desktop python3-rosdep git -y
 ```
 
 ## 2. rosdep 初始化
@@ -36,10 +36,9 @@ rosdep update
 ```bash
 # 创建并进入工作空间
 mkdir -p ~/ros2_ws/src
-cd ~/ros2_ws
+cd ~/ros2_ws/src
 
-# 将源码拷贝到 src 目录（本仓库即为 src/ 内容）
-cp -r /path/to/ros2-academy-for-beginners/src/* src/
+git clone git@gitee.com:ros-institute/ros2-academy-for-beginners.git
 
 # 安装依赖
 rosdep install --from-paths src --ignore-src -r -y
