@@ -124,8 +124,12 @@
             <emission>
               <color sid="emission">0.15 0.15 0.15 1</color>
             </emission>
-            <ambient><color>0.1 0.1 0.1 1</color></ambient>
-            <diffuse><color>0.05 0.05 0.05 1</color></diffuse>
+            <ambient>
+              <color sid="ambient">1 1 1 1</color>
+            </ambient>
+            <diffuse>
+              <texture texture="uvtietu_jpg-sampler" texcoord="UVMap"/>
+            </diffuse>
             <specular>
               <color sid="specular">0.8 0.8 0.8 1</color>
             </specular>
@@ -165,8 +169,12 @@
             <emission>
               <color sid="emission">0 0 0 1</color>
             </emission>
-            <ambient><color>0.1 0.1 0.1 1</color></ambient>
-            <diffuse><color>0.05 0.05 0.05 1</color></diffuse>
+            <ambient>
+              <color sid="ambient">1 1 1 1</color>
+            </ambient>
+            <diffuse>
+              <texture texture="uvtietu_jpg-sampler" texcoord="UVMap"/>
+            </diffuse>
             <specular>
               <color sid="specular">0.5 0.5 0.5 1</color>
             </specular>
@@ -197,8 +205,12 @@
             <emission>
               <color sid="emission">0 0 0 1</color>
             </emission>
-            <ambient><color>0.1 0.1 0.1 1</color></ambient>
-            <diffuse><color>0.05 0.05 0.05 1</color></diffuse>
+            <ambient>
+              <color sid="ambient">1 1 1 1</color>
+            </ambient>
+            <diffuse>
+              <texture texture="uvtietu_jpg-sampler" texcoord="UVMap"/>
+            </diffuse>
             <specular>
               <color sid="specular">0.5 0.5 0.5 1</color>
             </specular>

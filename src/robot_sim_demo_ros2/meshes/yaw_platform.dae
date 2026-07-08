@@ -110,8 +110,12 @@
             <emission>
               <color sid="emission">0 0 0 1</color>
             </emission>
-            <ambient><color>0.1 0.1 0.1 1</color></ambient>
-            <diffuse><color>0.05 0.05 0.05 1</color></diffuse>
+            <ambient>
+              <color sid="ambient">0.3 0.3 0.3 1</color>
+            </ambient>
+            <diffuse>
+              <color sid="diffuse">0.1567903 0.1567903 0.1567903 1</color>
+            </diffuse>
             <specular>
               <color sid="specular">0.1631875 0.1631875 0.1631875 1</color>
             </specular>

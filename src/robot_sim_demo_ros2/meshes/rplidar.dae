@@ -110,8 +110,12 @@
             <emission>
               <color sid="emission">0 0 0 1</color>
             </emission>
-            <ambient><color>0.1 0.1 0.1 1</color></ambient>
-            <diffuse><color>0.05 0.05 0.05 1</color></diffuse>
+            <ambient>
+              <color sid="ambient">0.7 0.7 0.7 1</color>
+            </ambient>
+            <diffuse>
+              <color sid="diffuse">0.620253 0 0 1</color>
+            </diffuse>
             <specular>
               <color sid="specular">27.97993 27.97993 27.97993 1</color>
             </specular>
@@ -135,8 +139,12 @@
             <emission>
               <color sid="emission">0 0 0 1</color>
             </emission>
-            <ambient><color>0.1 0.1 0.1 1</color></ambient>
-            <diffuse><color>0.05 0.05 0.05 1</color></diffuse>
+            <ambient>
+              <color sid="ambient">0.8 0.8 0.8 1</color>
+            </ambient>
+            <diffuse>
+              <color sid="diffuse">0.620253 0 0 1</color>
+            </diffuse>
             <specular>
               <color sid="specular">27.97993 27.97993 27.97993 1</color>
             </specular>
@@ -160,8 +168,12 @@
             <emission>
               <color sid="emission">0 0 0 1</color>
             </emission>
-            <ambient><color>0.1 0.1 0.1 1</color></ambient>
-            <diffuse><color>0.05 0.05 0.05 1</color></diffuse>
+            <ambient>
+              <color sid="ambient">0.7 0.7 0.7 1</color>
+            </ambient>
+            <diffuse>
+              <color sid="diffuse">0.04004127 0.04940502 0.09896756 1</color>
+            </diffuse>
             <specular>
               <color sid="specular">0.5 0.5 0.5 1</color>
             </specular>
