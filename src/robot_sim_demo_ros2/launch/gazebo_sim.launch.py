@@ -4,7 +4,7 @@ from ament_index_python.packages import get_package_prefix, get_package_share_di
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, SetEnvironmentVariable, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import Command, EnvironmentVariable
+from launch.substitutions import Command, EnvironmentVariable, PythonExpression
 from launch_ros.actions import Node
 
 
@@ -76,7 +76,15 @@ def generate_launch_description() -> LaunchDescription:
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(gz_launch),
                 launch_arguments={
-                    "gz_args": f"-r --render-engine ogre2 --gui-config {gui_config} {world}",
+                    "gz_args": PythonExpression(
+                        [
+                            "'-r --gui-config ",
+                            gui_config,
+                            " ",
+                            world,
+                            "'",
+                        ]
+                    ),
                     "on_exit_shutdown": "true",
                 }.items(),
             ),
