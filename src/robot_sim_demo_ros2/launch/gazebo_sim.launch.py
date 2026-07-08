@@ -13,7 +13,6 @@ def generate_launch_description() -> LaunchDescription:
     package_share_parent = os.path.dirname(package_share)
 
     model = os.path.join(package_share, "urdf", "xbot.urdf.xacro")
-    rviz_config = os.path.join(package_share, "rviz", "sim.rviz")
     world = os.path.join(package_share, "worlds", "museum.sdf")
     gui_config = os.path.join(package_share, "gui", "museum.gui.config")
     model_resource_path = os.path.join(package_share, "models")
@@ -154,13 +153,6 @@ def generate_launch_description() -> LaunchDescription:
                 executable="fake_laser",
                 name="fake_laser",
                 parameters=[{"use_sim_time": True, "map_yaml": ""}],
-                output="screen",
-            ),
-            Node(
-                package="rviz2",
-                executable="rviz2",
-                arguments=["-d", rviz_config],
-                parameters=[{"use_sim_time": True}],
                 output="screen",
             ),
         ]
