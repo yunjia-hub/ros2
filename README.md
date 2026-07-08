@@ -1,28 +1,88 @@
 # ROS2-Academy-for-Beginners
 
+## 1. ROS2 (Humble) 安装
 
-## ROS2 (Humble) 包
-
-以下包位于 `src/`，基于 ament_cmake / ament_python 构建。
+基于 Ubuntu 22.04。
 
 ```bash
-sudo apt install python3-rosdep 
-sudo rosdep init #需要科学上网
-rosdep update #需要科学上网
-mkdir 工作空间
-cd 工作空间
-#拷贝源码到src目录
-rosdep install --from-paths src --ignore-src -r -y
-colcon build
+# 设置 UTF-8 locale
+sudo apt update && sudo apt install locales
+sudo locale-gen en_US en_US.UTF-8
+sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+export LANG=en_US.UTF-8
+
+# 添加 ROS2 源
+sudo apt install software-properties-common
+sudo add-apt-repository universe
+sudo apt update && sudo apt install curl -y
+sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(source /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
+
+# 安装 ROS2 Humble 桌面版
+sudo apt update
+sudo apt install ros-humble-desktop python3-rosdep
 ```
+
+## 2. rosdep 初始化
+
+```bash
+# 需要科学上网
+sudo rosdep init
+rosdep update
+```
+
+## 3. 课程代码编译
+
+```bash
+# 创建并进入工作空间
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws
+
+# 将源码拷贝到 src 目录（本仓库即为 src/ 内容）
+cp -r /path/to/ros2-academy-for-beginners/src/* src/
+
+# 安装依赖
+rosdep install --from-paths src --ignore-src -r -y
+
+# 编译
+source /opt/ros/humble/setup.bash
+colcon build --symlink-install
+
+# 每次新终端加载环境
+source ~/ros2_ws/install/setup.bash
+```
+
+> 可在 `~/.bashrc` 末尾添加 `source ~/ros2_ws/install/setup.bash` 免去手动 source。
+
+## 4. Gazebo 仿真启动
+
+> 需要安装 Gazebo (Ignition Garden)：`sudo apt install ros-humble-ros-gz`
+
+启动 Gazebo 博物馆仿真（所有参数内置，无需传参）：
+
+```bash
+ros2 launch robot_sim_demo_ros2 gazebo_sim.launch.py
+```
+
+如需自定义参数，可使用完整启动文件：
+
+```bash
+# Gazebo 完整模式（带 GUI）
+ros2 launch robot_sim_demo_ros2 sim_bringup.launch.py use_gazebo:=true gz_headless:=false
+
+# Gazebo 无头模式
+ros2 launch robot_sim_demo_ros2 sim_bringup.launch.py use_gazebo:=true gz_headless:=true
+
+# 关闭 RViz
+ros2 launch robot_sim_demo_ros2 sim_bringup.launch.py use_rviz:=false
+```
+
+## 5. ROS2 (Humble) 包
 
 ### robot_sim_demo_ros2
 ROS2 版 Xbot-U Gazebo 仿真（Ignition/Garden），支持 ros2_control、twist_mux。
 - `ros2 launch robot_sim_demo_ros2 sim_bringup.launch.py` — 默认（无 Gazebo）
-- `ros2 launch robot_sim_demo_ros2 sim_bringup.launch.py use_gazebo:=true gz_headless:=false` — Gazebo 完整模式
-- `ros2 launch robot_sim_demo_ros2 sim_bringup.launch.py use_gazebo:=true gz_headless:=true` — Gazebo 无头模式
-- `ros2 launch robot_sim_demo_ros2 sim_bringup.launch.py use_rviz:=false` — 关闭 RViz
-- Pixi 快捷命令：`pixi run robot-sim-demo` / `robot-sim-demo-headless` / `robot-sim-demo-gazebo` / `robot-sim-demo-gazebo-headless`
+- `ros2 launch robot_sim_demo_ros2 gazebo_sim.launch.py` — Gazebo 一键启动（参数内置）
 
 ### topic_demo_interfaces
 Topic 演示自定义接口包（消息、服务、动作定义）。
