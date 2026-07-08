@@ -60,6 +60,18 @@ def generate_launch_description() -> LaunchDescription:
             DeclareLaunchArgument("use_gazebo", default_value="true"),
             DeclareLaunchArgument("gz_headless", default_value="false"),
             SetEnvironmentVariable(
+                name="LIBGL_ALWAYS_SOFTWARE",
+                value="1",
+            ),
+            SetEnvironmentVariable(
+                name="MESA_GL_VERSION_OVERRIDE",
+                value="3.3",
+            ),
+            SetEnvironmentVariable(
+                name="GZ_RENDERING_PLUGIN",
+                value="ogre",
+            ),
+            SetEnvironmentVariable(
                 name="GZ_SIM_SYSTEM_PLUGIN_PATH",
                 value=[gz_ros2_control_lib, os.pathsep, EnvironmentVariable("GZ_SIM_SYSTEM_PLUGIN_PATH", default_value="")],
             ),
