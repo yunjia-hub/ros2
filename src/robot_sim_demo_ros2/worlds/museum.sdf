@@ -30,13 +30,31 @@
       <direction>-0.5 0.1 -0.9</direction>
     </light>
 
-    <include>
-      <uri>model://ISCAS_groundplane</uri>
-    </include>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>30 30 0.01</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>100</mu>
+                <mu2>50</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+    </model>
 
     <include>
       <uri>model://ISCAS_Museum</uri>
-      <pose>0 0 0 0 0 -1.57</pose>
+      <pose>0 0 0.001 0 0 -1.57</pose>
     </include>
   </world>
 </sdf>
