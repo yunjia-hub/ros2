@@ -1,5 +1,7 @@
 # ROS2-Academy-for-Beginners
 
+![Gazebo截图](./robot_sim_demo.png)
+
 ## 1. ROS2 (Humble) 安装
 
 基于 Ubuntu 22.04。
