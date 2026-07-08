@@ -113,9 +113,9 @@ class Ros2ControlRunner(Node):
         result = switch_controllers(
             self,
             self.controller_manager,
+            [],
+            to_activate,
             True,
-            deactivate_controllers=[],
-            activate_controllers=to_activate,
             activate_asap=True,
             timeout=5.0,
             call_timeout=5.0,
@@ -131,9 +131,9 @@ class Ros2ControlRunner(Node):
         result = switch_controllers(
             self,
             self.controller_manager,
+            to_deactivate,
+            [],
             True,
-            deactivate_controllers=to_deactivate,
-            activate_controllers=[],
             activate_asap=True,
             timeout=5.0,
             call_timeout=5.0,
