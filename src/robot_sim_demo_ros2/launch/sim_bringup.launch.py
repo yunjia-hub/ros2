@@ -55,10 +55,10 @@ def generate_launch_description() -> LaunchDescription:
             DeclareLaunchArgument("fake_laser_map_yaml", default_value=""),
             DeclareLaunchArgument("enable_fake_laser", default_value="true"),
             DeclareLaunchArgument("enable_depth_camera", default_value="false"),
-            DeclareLaunchArgument("use_rviz", default_value="true"),
+            DeclareLaunchArgument("use_rviz", default_value="false"),
             DeclareLaunchArgument("use_ros2_control", default_value="true"),
-            DeclareLaunchArgument("use_gazebo", default_value="false"),
-            DeclareLaunchArgument("gz_headless", default_value="true"),
+            DeclareLaunchArgument("use_gazebo", default_value="true"),
+            DeclareLaunchArgument("gz_headless", default_value="false"),
             SetEnvironmentVariable(
                 name="GZ_SIM_SYSTEM_PLUGIN_PATH",
                 value=[gz_ros2_control_lib, os.pathsep, EnvironmentVariable("GZ_SIM_SYSTEM_PLUGIN_PATH", default_value="")],
