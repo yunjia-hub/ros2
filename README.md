@@ -33,12 +33,21 @@ wget http://fishros.com/install -O fishros && bash fishros
 
 ## 2. rosdep 初始化
 
+
 ```bash
 # 需要科学上网
 sudo rosdep init
 rosdep update
 ```
 
+如无科学上网工具
+
+```bash
+# 需要科学上网
+sudo rosdepc init
+rosdepc update
+```
+ 
 ## 3. 课程代码编译
 
 ```bash
@@ -50,6 +59,8 @@ git clone git@gitee.com:ros-institute/ros2-academy-for-beginners.git
 
 # 安装依赖
 rosdep install --from-paths src --ignore-src -r -y
+或
+rosdepc install --from-paths src --ignore-src -r -y
 
 # 编译
 source /opt/ros/humble/setup.bash
