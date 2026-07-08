@@ -25,6 +25,11 @@ sudo apt update
 sudo apt install ros-humble-desktop python3-rosdep git -y
 ```
 
+没有科学上网工具的替代安装方法
+```bash
+wget http://fishros.com/install -O fishros && bash fishros
+```
+
 ## 2. rosdep 初始化
 
 ```bash
