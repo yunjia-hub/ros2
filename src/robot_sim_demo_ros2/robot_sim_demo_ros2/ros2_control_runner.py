@@ -113,6 +113,7 @@ class Ros2ControlRunner(Node):
         result = switch_controllers(
             self,
             self.controller_manager,
+            True,
             deactivate_controllers=[],
             activate_controllers=to_activate,
             activate_asap=True,
@@ -130,6 +131,7 @@ class Ros2ControlRunner(Node):
         result = switch_controllers(
             self,
             self.controller_manager,
+            True,
             deactivate_controllers=to_deactivate,
             activate_controllers=[],
             activate_asap=True,
