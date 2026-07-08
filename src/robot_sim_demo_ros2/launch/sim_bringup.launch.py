@@ -126,7 +126,7 @@ def generate_launch_description() -> LaunchDescription:
                 launch_arguments={
                     "gz_args": PythonExpression(
                         [
-                            "'-r --gui-config ",
+                            "'-r --render-engine ogre --gui-config ",
                             LaunchConfiguration("gui_config"),
                             " ",
                             LaunchConfiguration("world"),
